@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nebulax Trade Signals | Real-time Forex & Gold Signals</title>
+  <meta name="description" content="Disciplined forex, commodities and index signals with verified 72% win-rate. Free trial available.">
+  <meta name="keywords" content="forex signals Kenya, gold trading signals, Nebulax bots, trading signals">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0A0A;
+      color: #F3F4F6;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Color Variables */
+    :root {
+      --crimson: #DC2626;
+      --crimson-dark: #B91C1C;
+      --gold: #F59E0B;
+      --gold-dark: #D97706;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --black: #0A0A0A;
+      --dark-card: #111111;
+      --gray-border: #1F2937;
+      --text-light: #F3F4F6;
+      --text-dim: #9CA3AF;
+    }
+
+    /* Utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 158, 11, 0.1);
+      transform: translateY(-2px);
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: #000000;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-border);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .winrate-badge {
+      background: rgba(16, 185, 129, 0.15);
+      padding: 4px 12px;
+      border-radius: 30px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .timezone {
+      color: var(--text-dim);
+    }
+
+    /* Header / Nav */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.6);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .logo span {
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: rgba(220, 38, 38, 0.2);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      margin-bottom: 24px;
+      color: var(--crimson);
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin: 32px 0;
+    }
+    .stat-item {
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .signal-preview {
+      flex: 1;
+      background: var(--dark-card);
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid var(--gray-border);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+
+    /* Signal Card */
+    .signal-card {
+      background: #0F0F0F;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--crimson);
+    }
+    .signal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .asset {
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .direction {
+      background: var(--crimson);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .direction.buy {
+      background: var(--emerald);
+    }
+    .levels {
+      display: flex;
+      gap: 24px;
+      margin: 12px 0;
+      font-size: 0.85rem;
+    }
+    .copy-btn {
+      background: #1F2937;
+      border: none;
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    /* Performance Section */
+    .perf-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      margin: 32px 0;
+    }
+    .perf-card {
+      background: var(--dark-card);
+      padding: 24px;
+      border-radius: 24px;
+      flex: 1;
+      text-align: center;
+      border: 1px solid var(--gray-border);
+    }
+    .perf-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 48px;
+      justify-content: center;
+    }
+    .pricing-card {
+      background: var(--dark-card);
+      border-radius: 32px;
+      padding: 32px;
+      flex: 1;
+      min-width: 260px;
+      border: 1px solid var(--gray-border);
+      transition: 0.2s;
+    }
+    .pricing-card.popular {
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 20px 0;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+    .feature-list li {
+      margin: 12px 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .testimonial-grid {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .testimonial {
+      background: var(--dark-card);
+      padding: 28px;
+      border-radius: 28px;
+      flex: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #050505;
+      padding: 48px 0 24px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .trust-badges {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #111;
+      padding: 40px;
+      border-radius: 32px;
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .hero-content h1 { font-size: 2.2rem; }
+      section { padding: 50px 0; }
+      h2 { font-size: 1.8rem; }
+      .hero-grid { flex-direction: column; }
+    }
+    .mobile-nav-active {
+      display: flex !important;
+      flex-direction: column;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: #0A0A0A;
+      padding: 24px;
+      gap: 24px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+    .faq-item {
+      margin-bottom: 20px;
+    }
+    input, button {
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar container">
+  <div class="winrate-badge"><i class="fas fa-chart-line"></i> Verified win-rate: 72.4% (last 200 trades)</div>
+  <div class="timezone"><i class="far fa-clock"></i> Server time: UTC+3 (EAT) | Live signals active</div>
+</div>
+
+<header>
+  <div class="container nav-flex">
+    <div class="logo">NEBULAX <span>SIGNALS</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#signals">Signals</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#education">Education</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="freeTrialNavBtn" class="btn-primary" style="padding: 8px 20px;">Get Free Trial</a>
+    </div>
+    <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">?? Real-time signals since 2023</div>
+        <h1>Trade Smarter with <span class="gradient-text">Nebulax Signals</span></h1>
+        <p style="font-size: 1.2rem; color: #D1D5DB; max-width: 550px;">Real-time forex, gold, and index signals with clear TP/SL levels. Verified 72% win-rate discipline.</p>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-number">+1,240</div><div class="stat-label">pips last month</div></div>
+          <div class="stat-item"><div class="stat-number">89%</div><div class="stat-label">signal accuracy (Dec)</div></div>
+        </div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <button class="btn-primary" id="heroFreeTrialBtn"><i class="fas fa-gem"></i> Get Free Trial ?</button>
+          <button class="btn-secondary" id="demoDashboardBtn"><i class="fas fa-chart-simple"></i> Live Dashboard Demo</button>
+        </div>
+      </div>
+      <div class="signal-preview" id="signalPreviewWidget">
+        <h3 style="margin-bottom: 16px;"><i class="fas fa-bolt" style="color: var(--gold);"></i> Live Signal Feed (Demo)</h3>
+        <div id="dynamicSignals">
+          <!-- signals injected via JS -->
+        </div>
+        <div class="trust-badges" style="margin-top: 20px; justify-content: center;">
+          <span><i class="fas fa-lock"></i> SSL Encrypted</span>
+          <span><i class="fab fa-cc-visa"></i> Secure Payment</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance Tracker -->
+  <section id="performance">
+    <div class="container">
+      <h2 style="text-align: center;">Performance Tracker <span style="color: var(--gold);">?? weekly verified</span></h2>
+      <p style="text-align: center; color: #9CA3AF;">Transparent win-rate & drawdown updated every Monday</p>
+      <div class="perf-stats">
+        <div class="perf-card"><div class="perf-value">72.4%</div><div>Win Rate (200 trades)</div><small>Last 90 days</small></div>
+        <div class="perf-card"><div class="perf-value">+47 pips</div><div>Avg Profit/Trade</div><small>Risk 1:2.2</small></div>
+        <div class="perf-card"><div class="perf-value">8.2%</div><div>Max Drawdown</div><small>Conservative mm</small></div>
+        <div class="perf-card"><div class="perf-value">1,280</div><div>Pips YTD</div><small>Gold + FX</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 style="text-align: center;">Plans built for <span class="gradient-text">consistent traders</span></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <div class="price">$29<span style="font-size: 1rem;">/mo</span></div>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle" style="color: var(--emerald);"></i> Daily Forex signals</li>
+            <li><i class="fas fa-check-circle" style="color: var(--emerald);"></i> TP/SL levels</li>
+            <li><i class="fas fa-envelope"></i> Email alerts</li>
+          </ul>
+          <button class="btn-primary free-trial-btn" style="width:100%;">Start Starter ?</button>
+        </div>
+        <div class="pricing-card popular">
+          <span style="background: var(--gold); padding: 4px 12px; border-radius: 50px; font-size: 0.7rem;">? MOST POPULAR</span>
+          <h3 style="margin-top: 12px;">Pro</h3>
+          <div class="price">$79<span style="font-size: 1rem;">/mo</span></div>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle" style="color: var(--emerald);"></i> Multi-asset (Gold, Oil, Indices)</li>
+            <li><i class="fas fa-check-circle" style="color: var(--emerald);"></i> Real-time SMS + Discord</li>
+            <li><i class="fas fa-chart-line"></i> Weekly market analysis</li>
+          </ul>
+          <button class="btn-primary free-trial-btn" style="width:100%;">Get Pro ?</button>
+        </div>
+        <div class="pricing-card">
+          <h3>Elite</h3>
+          <div class="price">$199<span style="font-size: 1rem;">/mo</span></div>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle" style="color: var(--emerald);"></i> All Pro + Copy-trade bot</li>
+            <li><i class="fas fa-chalkboard-user"></i> 2 mentorship calls/mo</li>
+            <li><i class="fas fa-robot"></i> Automated bot signals</li>
+          </ul>
+          <button class="btn-primary free-trial-btn" style="width:100%;">Join Elite ?</button>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 32px; font-size: 0.8rem;">
+        <i class="fas fa-shield-alt"></i> SSL secured | PCI compliant payments | Educational signals only
+      </div>
+    </div>
+  </section>
+
+  <!-- Education + Lead Magnet -->
+  <section id="education">
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+        <div style="flex:1">
+          <h2>Education Hub</h2>
+          <p>Webinars, short tutorials and advanced strategies. Learn to filter noise and master risk management.</p>
+          <div style="background: #111; border-radius: 24px; padding: 24px; margin: 24px 0;">
+            <i class="fas fa-download" style="color: var(--gold); font-size: 2rem;"></i>
+            <h3>?? Free PDF: Top 5 Signal Strategies for 2026</h3>
+            <p>Get the exact framework used by pro members.</p>
+            <button id="leadMagnetBtn" class="btn-secondary" style="margin-top: 12px;">Download Free PDF ?</button>
+          </div>
+        </div>
+        <div style="flex:1; background: #111; border-radius: 24px; padding: 24px;">
+          <i class="fab fa-youtube" style="color: var(--crimson); font-size: 2rem;"></i>
+          <h3>Live trade walkthrough</h3>
+          <div style="background: #1F2937; border-radius: 16px; padding: 12px; text-align: center;">?? Watch: “How we caught +120 pips on XAUUSD” (TikTok embed)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 style="text-align: center;">Trusted by 1,200+ traders</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial"><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star"></i>
+          <p>“Nebulax gold signals gave me 3 winning trades last week. TP hit within 2h. +237 pips in 7 days.”</p>
+          <strong>- Michael K., Nairobi</strong>
+        </div>
+        <div class="testimonial"><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star"></i>
+          <p>“The bot signals are next level. Automated my NAS100 entries — up 14% in 3 weeks.”</p>
+          <strong>- Sarah J., Semi-pro trader</strong>
+        </div>
+        <div class="testimonial"><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star" style="color: var(--gold);"></i><i class="fas fa-star"></i>
+          <p>“Finally a transparent signal service. Weekly tracker + TP/SL clarity.”</p>
+          <strong>- David O., Beginner</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer area -->
+  <section id="contact" style="border-bottom: none;">
+    <div class="container">
+      <h2 style="text-align: center;">Stay updated</h2>
+      <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+        <p>Newsletter: weekly setup & high-probability signals</p>
+        <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center;">
+          <input type="email" placeholder="Your email" id="newsletterEmail" style="padding: 14px 20px; border-radius: 40px; border: 1px solid #333; background: #0F0F0F; color: white; width: 260px;">
+          <button id="newsletterBtn" class="btn-primary">Subscribe ?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-flex">
+    <div><div class="logo" style="font-size: 1.5rem;">NEBULAX <span>SIGNALS</span></div>
+      <p style="margin-top: 12px;">Disciplined signals for serious traders.</p>
+      <div class="trust-badges"><i class="fab fa-cc-mastercard"></i> <i class="fab fa-cc-paypal"></i> <i class="fas fa-lock"></i> SSL Secure</div>
+    </div>
+    <div><h4>Legal</h4><p style="font-size: 0.8rem;">Signals are for educational purposes. Trading involves risk.</p><p>© Nebulax Trade Signals 2026</p></div>
+  </div>
+</footer>
+
+<!-- Modal for lead magnet -->
+<div id="leadModal" class="modal">
+  <div class="modal-content">
+    <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--crimson);"></i>
+    <h3>Get your free PDF</h3>
+    <input type="email" id="modalEmail" placeholder="Your email address" style="width:100%; padding:12px; margin: 16px 0; border-radius: 30px; border: none;">
+    <button id="modalDownloadBtn" class="btn-primary" style="width:100%;">Send PDF & Start Trial</button>
+    <button id="closeModal" style="margin-top:12px; background:none; border:none; color:gray; cursor:pointer;">Close</button>
+  </div>
+</div>
+
+<script>
+  // Dynamic signal feed
+  const signalsData = [
+    { asset: "EUR/USD", direction: "BUY", entry: "1.08940", tp: "1.09320 / 1.09580", sl: "1.08650", type:"buy" },
+    { asset: "XAU/USD (Gold)", direction: "BUY", entry: "2356.20", tp: "2368.50 / 2380.00", sl: "2348.10", type:"buy" },
+    { asset: "UKOIL", direction: "SELL", entry: "84.55", tp: "83.20 / 82.10", sl: "85.60", type:"sell" },
+    { asset: "NAS100", direction: "BUY", entry: "18250", tp: "18380 / 18500", sl: "18120", type:"buy" }
+  ];
+  function renderSignals() {
+    const container = document.getElementById('dynamicSignals');
+    if(!container) return;
+    container.innerHTML = signalsData.map(s => `
+      <div class="signal-card">
+        <div class="signal-header"><span class="asset">${s.asset}</span><span class="direction ${s.direction === 'BUY' ? 'buy' : ''}" style="background: ${s.direction === 'SELL' ? '#DC2626' : '#10B981'}">${s.direction}</span></div>
+        <div>Entry: ${s.entry}</div>
+        <div class="levels"><span>?? TP: ${s.tp}</span><span>?? SL: ${s.sl}</span></div>
+        <button class="copy-btn" data-details="Asset: ${s.asset} | Dir: ${s.direction} | Entry: ${s.entry} | TP: ${s.tp} | SL: ${s.sl}"><i class="fas fa-copy"></i> Copy to MT5</button>
+      </div>
+    `).join('');
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const details = btn.getAttribute('data-details');
+        navigator.clipboard.writeText(details);
+        alert('Signal details copied! ?? Paste in MT5.');
+      });
+    });
+  }
+  renderSignals();
+
+  // Free Trial trigger (newsletter + redirect to pricing)
+  function trialPopup() {
+    alert("? Free 7-day trial activated! Check your email (demo flow). In production this would redirect to signup page.");
+  }
+  document.querySelectorAll('.free-trial-btn, #heroFreeTrialBtn, #freeTrialNavBtn').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.preventDefault(); trialPopup(); });
+  });
+  // lead magnet modal
+  const modal = document.getElementById('leadModal');
+  const leadBtn = document.getElementById('leadMagnetBtn');
+  const closeModal = document.getElementById('closeModal');
+  leadBtn.onclick = () => modal.style.display = 'flex';
+  closeModal.onclick = () => modal.style.display = 'none';
+  document.getElementById('modalDownloadBtn').onclick = () => {
+    let email = document.getElementById('modalEmail').value;
+    if(email) alert(`PDF sent to ${email} + you're subscribed to signal insights!`);
+    else alert("Please enter email to download.");
+    modal.style.display = 'none';
+  };
+  // newsletter signup
+  document.getElementById('newsletterBtn').onclick = () => {
+    let email = document.getElementById('newsletterEmail').value;
+    if(email) alert(`Thanks! You'll receive weekly strategies and a bonus guide.`);
+    else alert("Enter a valid email.");
+  };
+  // mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinksDiv = document.getElementById('navLinks');
+  mobileBtn.onclick = () => {
+    navLinksDiv.classList.toggle('mobile-nav-active');
+  };
+  // Demo Dashboard button alert
+  document.getElementById('demoDashboardBtn').onclick = () => {
+    alert("?? Live Dashboard Demo: Real-time signals, performance charts + auto-update (embedded TradingView ready).");
+  };
+  // close modal outside click
+  window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+</script>
+</body>
+</html>
